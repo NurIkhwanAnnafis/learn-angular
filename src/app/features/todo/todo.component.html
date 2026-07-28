@@ -1,0 +1,35 @@
+<section>
+  <h1>Todo (signals demo)</h1>
+
+  <form (submit)="$event.preventDefault(); addTodo()">
+    <input
+      type="text"
+      placeholder="What needs doing?"
+      [(ngModel)]="newTodoText"
+      name="newTodo"
+    />
+    <button type="submit">Add</button>
+  </form>
+
+  <p>{{ remainingCount() }} remaining</p>
+
+  <div class="filters">
+    <button type="button" (click)="setFilter('all')">All</button>
+    <button type="button" (click)="setFilter('active')">Active</button>
+    <button type="button" (click)="setFilter('done')">Done</button>
+  </div>
+
+  <ul class="todo-list">
+    @for (todo of filteredTodos(); track todo.id) {
+      <li appHighlight="#e7f5ff">
+        <label [class.done]="todo.done">
+          <input type="checkbox" [checked]="todo.done" (change)="toggle(todo)" />
+          {{ todo.text | truncate:30 }}
+        </label>
+        <button type="button" (click)="remove(todo)" aria-label="Delete">✕</button>
+      </li>
+    } @empty {
+      <li>Nothing here — add a todo above.</li>
+    }
+  </ul>
+</section>

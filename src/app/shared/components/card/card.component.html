@@ -1,0 +1,11 @@
+<section class="card">
+  <header class="card__header">
+    @if (title()) {
+      <h3>{{ title() }}</h3>
+    }
+    <ng-content select="[card-actions]"></ng-content>
+  </header>
+  <div class="card__body">
+    <ng-content></ng-content>
+  </div>
+</section>

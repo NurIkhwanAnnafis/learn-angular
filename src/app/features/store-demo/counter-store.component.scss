@@ -1,0 +1,22 @@
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+
+  .value {
+    font-size: 2rem;
+    min-width: 3ch;
+    text-align: center;
+  }
+
+  &.positive .value {
+    color: #2b8a3e;
+  }
+
+  button {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.25rem;
+  }
+}

@@ -1,0 +1,21 @@
+<section>
+  <h1>Users (HttpClient + resolver)</h1>
+
+  <button type="button" (click)="refresh()" [disabled]="loading()">
+    {{ loading() ? 'Refreshing…' : 'Refresh' }}
+  </button>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <div class="grid">
+    @for (user of users(); track user.id) {
+      <app-card [title]="user.name">
+        <p>&#64;{{ user.username }}</p>
+        <p>{{ user.email }}</p>
+        <p><em>{{ user.company.name }}</em></p>
+      </app-card>
+    }
+  </div>
+</section>

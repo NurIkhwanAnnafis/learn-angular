@@ -1,0 +1,14 @@
+<section>
+  <h1>Search (RxJS pipeline demo)</h1>
+  <p>Type-ahead over the users list — debounced, deduped, and cancels stale requests.</p>
+
+  <input type="search" placeholder="Search users…" [formControl]="query" />
+
+  <ul>
+    @for (user of results(); track user.id) {
+      <li>{{ user.name }} — {{ user.email }}</li>
+    } @empty {
+      <li>No matches.</li>
+    }
+  </ul>
+</section>

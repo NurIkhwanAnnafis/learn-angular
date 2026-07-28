@@ -1,0 +1,16 @@
+<div class="shell">
+  <nav class="shell__nav">
+    <h2>Learn Angular</h2>
+    <ul>
+      @for (link of navLinks; track link.path) {
+        <li>
+          <a [routerLink]="link.path" routerLinkActive="active">{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <main class="shell__content">
+    <router-outlet />
+  </main>
+</div>

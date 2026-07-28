@@ -1,0 +1,18 @@
+<section>
+  <h1>Signal store pattern</h1>
+  <p>
+    State lives in <code>CounterStoreService</code> (a singleton, <code>providedIn: 'root'</code>),
+    not in this component. Reload the page — the count survives via an <code>effect()</code>
+    that persists it to <code>localStorage</code>.
+  </p>
+
+  <div class="counter" [class.positive]="store.isPositive()">
+    <button type="button" (click)="store.decrement()">−</button>
+    <span class="value">{{ store.count() }}</span>
+    <button type="button" (click)="store.increment()">+</button>
+  </div>
+
+  <p>Doubled (computed): {{ store.doubled() }}</p>
+
+  <button type="button" (click)="store.reset()">Reset</button>
+</section>

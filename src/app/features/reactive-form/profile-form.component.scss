@@ -1,0 +1,28 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 420px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  input,
+  textarea {
+    padding: 0.4rem 0.6rem;
+  }
+}
+
+.errors {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #c92a2a;
+  font-size: 0.85rem;
+}
+
+.success {
+  color: #2b8a3e;
+}

@@ -1,0 +1,41 @@
+.banner {
+  padding: 0.75rem;
+  border-radius: 6px;
+  background: #f1f1f1;
+  transition: background-color 0.2s ease;
+
+  &--active {
+    background: #fff3b0;
+  }
+}
+
+.topics {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  &__item--done label {
+    text-decoration: line-through;
+    opacity: 0.6;
+  }
+}
+
+.badge {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  background: #e0e0e0;
+
+  &[data-level='basic'] { background: #d3f9d8; }
+  &[data-level='intermediate'] { background: #d0ebff; }
+  &[data-level='advanced'] { background: #ffe3e3; }
+  &[data-level='expert'] { background: #e5dbff; }
+}
+
+.hint {
+  color: #555;
+  font-style: italic;
+}

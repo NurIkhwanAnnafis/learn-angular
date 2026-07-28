@@ -1,0 +1,42 @@
+<section>
+  <h1>Reactive form (validators demo)</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" type="text" formControlName="username" />
+      @if (form.controls.username.touched && form.controls.username.errors; as errors) {
+        <ul class="errors">
+          @if (errors['required']) { <li>Username is required.</li> }
+          @if (errors['minlength']) { <li>Minimum 3 characters.</li> }
+          @if (errors['usernameTaken']) { <li>That username is already taken.</li> }
+        </ul>
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+      @if (form.controls.email.touched && form.controls.email.errors; as errors) {
+        <ul class="errors">
+          @if (errors['required']) { <li>Email is required.</li> }
+          @if (errors['email']) { <li>Enter a valid email.</li> }
+        </ul>
+      }
+    </div>
+
+    <div class="field">
+      <label for="bio">Bio (max 140 chars)</label>
+      <textarea id="bio" formControlName="bio" rows="3"></textarea>
+      @if (form.controls.bio.errors?.['maxlength']) {
+        <ul class="errors"><li>Bio is too long.</li></ul>
+      }
+    </div>
+
+    <button type="submit">Save profile</button>
+
+    @if (submitted() && form.valid) {
+      <p class="success">Saved! Check the console for the raw value.</p>
+    }
+  </form>
+</section>

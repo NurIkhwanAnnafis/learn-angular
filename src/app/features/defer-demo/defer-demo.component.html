@@ -1,0 +1,16 @@
+<section>
+  <h1>&#64;defer block demo</h1>
+  <p>The widget below is in its own lazy-loaded JS chunk — open devtools → Network and click the button.</p>
+
+  <div #trigger>
+    @defer (on interaction(trigger)) {
+      <app-heavy-widget />
+    } @placeholder (minimum 200ms) {
+      <button type="button">Click to load the heavy widget</button>
+    } @loading (after 100ms; minimum 300ms) {
+      <p>Loading widget chunk…</p>
+    } @error {
+      <p class="error">Failed to load the widget.</p>
+    }
+  </div>
+</section>

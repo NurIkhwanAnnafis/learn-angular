@@ -1,0 +1,36 @@
+<section>
+  <h1>{{ pageTitle() }}</h1>
+
+  <button type="button" (click)="toggleHighlight()">
+    Toggle highlight
+  </button>
+
+  <p
+    class="banner"
+    [class.banner--active]="isHighlighted()"
+    [style.fontWeight]="isHighlighted() ? 'bold' : 'normal'"
+  >
+    This paragraph uses property binding, class binding and style binding.
+  </p>
+
+  <h2>Learning roadmap</h2>
+  <ul class="topics">
+    @for (topic of topics(); track topic.name) {
+      <li [class.topics__item--done]="topic.done">
+        <label>
+          <input type="checkbox" [checked]="topic.done" (change)="toggleDone(topic)" />
+          {{ topic.name }}
+          <span class="badge" [attr.data-level]="topic.level">{{ topic.level }}</span>
+        </label>
+      </li>
+    } @empty {
+      <li>No topics yet.</li>
+    }
+  </ul>
+
+  @if (isHighlighted()) {
+    <p class="hint">Highlight is ON — this block only renders via <code>&#64;if</code>.</p>
+  } @else {
+    <p class="hint">Highlight is OFF.</p>
+  }
+</section>
